@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №2</title>
+    <style>
+    /* шрифти, відступи, тіні і тд і тп */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        .main-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Навігація в стилі матового скла */
+        nav {
+            background: rgba(15, 15, 15, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            box-sizing: border-box;
+        }
+            /* кнопки навігації*/
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            background: #0066cc;
+            box-shadow: 0 0 15px rgba(0, 102, 204, 0.6);
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        /* рамки для блоків та форми */
+        div, form {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            width: 100%;
+        }
+        /* Стилі для полів форми (щоб підписи були жирними, поля на всю ширину, а кнопка оновлення — гарного синього кольору*/
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #004080;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <nav>
+            <div class="nav-links">
+                <a href="index.html">Лаба №1</a>
+                <a href="lab2.html" class="active">Лаба №2</a>
+            </div>
+        </nav>
+
+        <h1>Лабораторна робота №2</h1>
+        
+        <h2>Форма вибору та редагування студента</h2>
+        <form id="student-form">
+            <div class="form-group" style="background: #e6f2ff; padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+                <label for="select-student">⚡ Виберіть студента:</label>
+                <select id="select-student">
+                    <option value="student1">Роман Романич (18 років)</option>
+                    <option value="student2">Олена Коваленко (19 років)</option>
+                    <option value="student3">Максим Шевченко (22 роки)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="input-name">Ім'я:</label>
+                <input type="text" id="input-name" required>
+            </div>
+            <div class="form-group">
+                <label for="input-lastname">Прізвище:</label>
+                <input type="text" id="input-lastname" required>
+            </div>
+            <div class="form-group">
+                <label for="input-age">Вік:</label>
+                <input type="number" id="input-age" required>
+            </div>
+            <div class="form-group">
+                <label for="input-studying">Чи навчається:</label>
+                <select id="input-studying">
+                    <option value="true">Навчається</option>
+                    <option value="false">Ні</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="input-subject">Улюблений предмет:</label>
+                <input type="text" id="input-subject" required>
+            </div>
+            <div class="form-group">
+                <label for="input-g1">Оцінка 1:</label>
+                <input type="number" id="input-g1" required>
+            </div>
+            <div class="form-group">
+                <label for="input-g2">Оцінка 2:</label>
+                <input type="number" id="input-g2" required>
+            </div>
+            <div class="form-group">
+                <label for="input-g3">Оцінка 3:</label>
+                <input type="number" id="input-g3" required>
+            </div>
+            <button type="submit">Оновити / Зберегти дані</button>
+        </form>
+
+        <h2>Інформація про студента</h2>
+        <div id="main-info"></div>
+        <div id="grades-info"></div>
+        <div id="status-info"></div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
